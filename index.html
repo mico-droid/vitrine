@@ -12,9 +12,10 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--or);color:#fff;padding:18px 14px 14px;position:sticky;top:0;z-index:2}
-h1{margin:0 0 10px;font-size:22px;line-height:1.1}
+h1{margin:0 0 8px;font-size:22px;line-height:1.1}
 #q{width:100%;font-size:16px;padding:10px 12px;border:0;border-radius:8px;background:#fff;color:#222}
 nav{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+#cat{margin:0 0 10px}
 nav button{flex:none;border:1px solid #fff8;background:transparent;color:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:34px}
 nav button[aria-pressed=true]{background:#fff;color:var(--or);font-weight:600}
 main{max-width:1240px;margin:0 auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -34,6 +35,10 @@ a.c:focus-visible{outline:3px solid var(--or)}
 <body>
 <header>
 <h1>Só bem avaliados</h1>
+<nav id="cat" aria-label="Categorias">
+<button data-c="all" aria-pressed="true">Todos</button>
+<button data-c="apostilas" aria-pressed="false">Apostilas Concursos</button>
+</nav>
 <input id="q" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
 <nav id="sort">
 <button data-s="new" aria-pressed="true">Mais recentes</button>
@@ -89,21 +94,28 @@ const KEY='vitrine_'+SUFFIX;
 const g=document.getElementById('g'),st=document.getElementById('st'),q=document.getElementById('q');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-let items=SNAP.items,at=SNAP.at,sort='new';
+let items=SNAP.items,at=SNAP.at,sort='new',cat='all';
+// Categorias: o produto entra pelo nome (ex.: "Apostila ..." ou "... Concurso ...")
+const CATS={apostilas:n=>/apostila|concurso/i.test(n)};
+const catNav=document.getElementById('cat');
+function setCat(c,push){cat=CATS[c]?c:'all';for(const o of catNav.children)o.setAttribute('aria-pressed',o.dataset.c===cat);if(push)history.replaceState(null,'',cat==='all'?location.pathname:'#'+cat);}
+setCat(location.hash.slice(1));
 try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.items&&c.at>at){items=c.items;at=c.at}}catch(e){}
 function view(){
   const t=q.value.trim().toLowerCase();
-  let l=items.map((x,i)=>({x,i})).filter(o=>!t||o.x[1].toLowerCase().includes(t));
+  let l=items.map((x,i)=>({x,i})).filter(o=>(cat==='all'||CATS[cat](o.x[1]))&&(!t||o.x[1].toLowerCase().includes(t)));
   const off=s=>parseInt(String(s).replace(/\D/g,''))||0;
   if(sort==='low')l.sort((a,b)=>a.x[3]-b.x[3]);
   if(sort==='high')l.sort((a,b)=>b.x[3]-a.x[3]);
   if(sort==='off')l.sort((a,b)=>off(b.x[4])-off(a.x[4]));
   g.innerHTML=l.length?l.map(({x,i})=>'<a class="c" href="https://s.shopee.com.br/'+encodeURIComponent(x[0])+'" target="_blank" rel="noopener"><div class="im">'+(x[2]?'<img src="https://down-br.img.susercontent.com/file/'+encodeURIComponent(x[2])+'_tn" alt="" width="320" height="320" '+(i<8?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+(x[4]?'<span class="dc">'+esc(x[4])+'</span>':'')+'</div><div class="nm">'+esc(x[1])+'</div><div class="ft"><span class="pr">'+brl(x[3])+'</span>'+(x[5]?'<span class="sd">'+esc(x[5])+' vendidos</span>':'')+'</div></a>').join(''):'<p class="empty">Nenhum produto encontrado.</p>';
-  st.textContent=items.length+' produtos';
+  st.textContent=(cat==='all'?items.length:l.length)+' produtos';
   window.__rendered=window.__rendered||performance.now();
 }
 document.getElementById('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sort=b.dataset.s;for(const o of e.currentTarget.children)o.setAttribute('aria-pressed',o===b);view()});
 q.addEventListener('input',view);
+catNav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCat(b.dataset.c,true);view();scrollTo(0,0)});
+addEventListener('hashchange',()=>{setCat(location.hash.slice(1));view()});
 view();
 // Busca a lista atual da Shopee em segundo plano e atualiza a tela se mudou
 async function refresh(){
