@@ -1,6 +1,6 @@
 // Busca a lista atual da vitrine na Shopee e grava dentro do index.html (bloco SNAP).
 // Roda no GitHub Actions; sem dependências (Node 18+).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const SUFFIX = 'nironjcg917';
 const API = 'https://collshp.com/api/v3/gql/graphql?q=StorefrontProductListQuery';
 const QUERY = 'query StorefrontProductListQuery($urlSuffix: String, $sortType: SortType, $page: LinktreelandingpagePaginationInput, $uuId: String, $cid: String, $language: String) { storefrontProductList(urlSuffix: $urlSuffix, sortType: $sortType, page: $page, uuId: $uuId, cid: $cid, language: $language) { itemList { link linkName itemCard } pagination { hasMore totalCount } } }';
@@ -22,11 +22,18 @@ for (let k = 0; k < 20; k++) {
   if (!L.pagination.hasMore || !L.itemList.length) break;
 }
 if (!items.length) { console.log('Lista vazia, nada alterado.'); process.exit(0); }
+// Mantém a página /apostilas/ igual à principal (ela abre já na aba Apostilas Concursos)
+function copia() {
+  const h = readFileSync('index.html', 'utf8');
+  let a = ''; try { a = readFileSync('apostilas/index.html', 'utf8'); } catch {}
+  if (a !== h) { mkdirSync('apostilas', { recursive: true }); writeFileSync('apostilas/index.html', h); console.log('Página de apostilas atualizada.'); }
+}
 const html = readFileSync('index.html', 'utf8');
 const old = (html.match(/,items:\[\n([\s\S]*?)\n\]\};/) || [])[1] || '';
-if (old === items.map(i => JSON.stringify(i)).join(',\n')) { console.log('Sem mudanças.'); process.exit(0); }
+if (old === items.map(i => JSON.stringify(i)).join(',\n')) { console.log('Sem mudanças.'); copia(); process.exit(0); }
 const snap = 'const SNAP={at:' + JSON.stringify(new Date().toISOString()) + ',items:[\n' + items.map(i => JSON.stringify(i)).join(',\n') + '\n]};';
 const out = html.replace(/const SNAP=\{[\s\S]*?\n\]\};/, snap);
 if (out === html) throw new Error('Bloco SNAP não encontrado');
 writeFileSync('index.html', out);
+copia();
 console.log(items.length + ' produtos gravados.');

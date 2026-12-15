@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Só bem avaliados</title>
+<meta name="description" content="Produtos bem avaliados da Shopee, escolhidos a dedo.">
+<link rel="preconnect" href="https://down-br.img.susercontent.com">
+<link rel="preconnect" href="https://collshp.com">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f5,#121212);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#222,#eee);--mut:light-dark(#757575,#9e9e9e);--or:#ee4d2d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--or);color:#fff;padding:18px 14px 14px;position:sticky;top:0;z-index:2}
+h1{margin:0 0 8px;font-size:22px;line-height:1.1}
+#q{width:100%;font-size:16px;padding:10px 12px;border:0;border-radius:8px;background:#fff;color:#222}
+nav{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+#cat{margin:0 0 10px}
+nav button{flex:none;border:1px solid #fff8;background:transparent;color:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:34px}
+nav button[aria-pressed=true]{background:#fff;color:var(--or);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+a.c{display:flex;flex-direction:column;background:var(--card);border-radius:8px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 1px 2px #0002}
+a.c:focus-visible{outline:3px solid var(--or)}
+.im{position:relative;aspect-ratio:1;background:light-dark(#eee,#2a2a2a)}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.dc{position:absolute;top:0;right:0;background:#feeeea;color:var(--or);font-size:13px;font-weight:600;padding:2px 6px}
+.nm{padding:8px 8px 0;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.ft{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:6px 8px 10px;margin-top:auto;flex-wrap:wrap}
+.pr{color:var(--or);font-weight:700;font-size:17px}
+.sd{color:var(--mut);font-size:13px}
+#st{text-align:center;color:var(--mut);font-size:13px;padding:6px 10px 24px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Só bem avaliados</h1>
+<nav id="cat" aria-label="Categorias">
+<button data-c="all" aria-pressed="true">Todos</button>
+<button data-c="apostilas" aria-pressed="false">Apostilas Concursos</button>
+</nav>
+<input id="q" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+<nav id="sort">
+<button data-s="new" aria-pressed="true">Mais recentes</button>
+<button data-s="low" aria-pressed="false">Menor preço</button>
+<button data-s="high" aria-pressed="false">Maior preço</button>
+<button data-s="off" aria-pressed="false">Maior desconto</button>
+</nav>
+</header>
+<main id="g"></main>
+<p id="st"></p>
+<script>
+{
+const SUFFIX='nironjcg917';
+// Lista salva (atualizada automaticamente). Formato: [código do link, nome, imagem, preço, desconto, vendidos]
+const SNAP={at:"2026-12-15T11:19:40.848Z",items:[
+["5fqvDi5cxt","Óleo Finalizador Óleo Extraordinário, Anti Frizz, Protetor Térmico, L'Oréal Paris Elseve 100ml","br-11134207-820m1-mvnjz2y8ei9s55",36.9,"-39%","80mil+"],
+["60TlS9Q8KG","Comedouro e Bebedouro Automático para Gatos e Cães Premium 1L Jelplast","br-11134207-820ma-mo396acb8ttwdd",60.9,"-6%","491"],
+["7AfiPSXu2N","Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g","br-11134207-820lp-mrvgs50iy8zr1f",39.9,"-30%","90mil+"],
+["3VmSH7zlU0","Mesa de Cabeceira Retrô Compacta com Nicho para Quarto Sala Casal ou Solteiro Palma","sg-11134201-7rd6x-luv5vclgwaxb45",29.9,"-40%","700mil+"],
+["AAJMCo6WgP","Mesa de Cabeceira Retrô Compacta com Nicho para Quarto Sala Casal ou Solteiro Palma","sg-11134201-7rd6x-luv5vclgwaxb45",29.9,"-40%","700mil+"],
+["7fbz0NW01W","Fones de Ouvido X55 TWS Mini Sono Sem Fio Bluetooth Display LED HIFI Som Estéreo IPX5 À Prova D'Águ","sg-11134301-7rdw4-md4so674q86xbb",21.34,"-21%","100mil+"],
+["8AYFbIU60f","40 Peças / 46 Peças Jogo De Chave Catraca Caixa De Ferramentas para Reparo de Carros / Conjuntos de","br-11134207-820l9-mqt86n8incape7",29.9,"-47%","400mil+"],
+["6VQ1cEaROB","Varal De Chão 3 Andares Roupa Calcinha Dobrável Grade Reforçado com 4 Rodas Portátil e Compacto","br-11134207-81z1k-mhg7txeyy7erfb",79.99,"-46%","60mil+"],
+["9fNCxlm3QY","Kingkong Es 3 Robusto Dual Sim 256/16 Gb Ram Bateria 10200mah (Android 15) NFC","br-11134207-820l5-mnye746axjpd4d",1392.88,"-18%","2mil+"],
+["LpV8Px1QB","Protetor Para Colchão Impermeavel com Elastico em Toda Volta","br-11134207-820lu-mskdryb6r47975",23.9,"-35%","300mil+"],
+["50bG1bl11L","Modelador De Cachos Hatteker Aquecimento Rápido em Segundo Tela LED 230 °C 22cm de diâmetro Bivolt","sg-11134201-825b5-mtjnzuwd572e7d",123.5,"-23%","798"],
+["9KkFCFqfWX","Modelador De Cachos Hatteker Aquecimento Rápido em Segundo Tela LED 230 °C 22cm de diâmetro Bivolt","sg-11134201-825b5-mtjnzuwd572e7d",123.5,"-23%","798"],
+["8KrhKPqu7W","Cadeira de Escritório Diretor Giratória Preta","sg-11134201-8258b-mts1oxrj81dsac",241.29,"-5%","10mil+"],
+["6q2s0qZAiH","Fechadura Eletrica Eletronica Digital 5 Em 1 Porta Trava Biometria Bluetooth Senha Touch Biométrica","br-11134207-7r98o-mcmokygvo302f2",295.36,"-26%","1mil+"],
+["60Tsjegp8X","Parafusadeira a Bateria de Líton-Íon BLACK+DECKER KC4815K 6,35mm Com LED e 15 Acessórios","br-11134207-820lq-mrg47nk1hedi51",179.55,"-14%","114"],
+["7Kz8blXGhQ","Fechadura Eletronica Digital Senha Biometria Cartao Preto ASUS","br-11134207-820ll-mlpc83gt8wlg24",280.25,"-44%","354"],
+["6fjRoXZo3E","Apostila PC-PE 2026 - Agente de Polícia","br-11134207-820lq-mvt2k8vhfdoj77",79.71,"-5%","10"],
+["6L6bPvb4j8","Árvore Natal 120 Cm Verde Grande Com Enfeites Variados Decorada","br-11134207-820m4-mvp2p2m3hreq95",95,"-32%","1mil+"],
+["7VIYo4WdMT","Tapa Olho Máscara Dormir Fone De Ouvido Bluetooth Confortável","sg-11134201-7reo3-m1pzvcqokpzyfe",29.59,"-1%","40mil+"],
+["70MIpotjKS","Filtro Universal Booster Torneira Rotativa Remover Cloro Purificador De Água De Cozinha","br-11134201-820mg-mny1txac82rm79",15.9,"-84%","10mil+"],
+["8VB5zuSpKl","Estojo De Lápis Kawaii , Grande Capacidade , Kapibara , Estudante , Panda , Bolsa Fofa , Material Es","sg-11134201-7renm-m1xwuvmvz3k906",13.49,"-50%","162"],
+["8KrfnbTSfi","Capara Estojo De Lápis De Grande Capacidade , Estudante , Panda , Bolsa Alto Valor , Material Escola","sg-11134201-7renm-m1xwuvmvz3k906",32,"-50%","730"],
+["6AnDlxRVGa","Smartphone Motorola Moto G17 4G 12GB Câmera 50MP Sony Lytia 600 Tela FHD+ 60Hz Bateria 5200 mAh","sg-11134201-825ap-muc1fqrerf9idb",1020.78,"-8%","2mil+"],
+["6AnKSa8xfL","Relógio Inteligente Smartwatch Serie 10 Tela 45mm Com Película Feminino Masculino - Fere Fit","br-11134207-7r98o-lqjiibci162r12",95,"-52%","3mil+"],
+["1ChOzJGd2","Relógio Inteligente Smartwatch Serie 10 Tela 45mm Com Película Feminino Masculino - Fere Fit","br-11134207-7r98o-lqjiibci162r12",95,"-52%","3mil+"],
+["6q2uXq19uq","Apple iPhone 17 / 17 PRO / 17 PRO MAX 256/512GB 2025 Novo Lacrado","br-11134207-81z1k-mgfh654uvzlsce",6399,"-7%","845"],
+["7pvPCgVMgZ","Fone M10 De Ouvido bluetooth 5.1 Sem Fio tws Estéreo Com Pod Carregador Power Bank","br-11134207-7r98o-m1p0k96cjrgx2b",18.99,"-53%","8mil+"],
+["6VQ49n1UNg","Venda Quente S26 Ultra 5g smartphone 6.7 Polegadas Para Jogos android Telefone dual sim Celular Desb","sg-11134301-8259h-mtgjqdl5pgcife",532.68,"-8%","660"],
+["70MID9YXNK","Protetor Impermeável para Colchão SUPER SILENCIOSO 100% Impermeável Tecido Jacquard Premium Tamanhos","br-11134207-7r98o-luid8vxkfyqca0",58.97,"-54%","100mil+"],
+["3qPNHIa4zg","Jogo de Lençol 400 Fios Extra Macio c/ Fronhas Ponto Palito Berço Solteiro Casal Queen King 02 e 03","br-11134207-7r98o-m6peqntiscvk4c",14.89,"-70%","1000mil+"],
+["3B9ghsMt0m","Torneira Giratória 360° com Braço Articulado e 2 Modos de Jato para Cozinha e Banheiro","sg-11134201-8259i-msnwwizw62v6a8",25.99,"-46%","3mil+"],
+["5qALGU1k1a","Mini Compressor de Ar Portatil Recarregavél Digital USB Calibrador Pneu Env io Imediato","sg-11134201-820oh-mno6pfyy562wa5",65.99,"-67%","20mil+"],
+["6AnBDcbi45","Ração Úmida Friskies 85g - Caixa com 15 unidades","br-11134207-820l6-mqce0aqfsikhfd",39.9,"-50%","90mil+"]
+]};
+const API='https://collshp.com/api/v3/gql/graphql?q=StorefrontProductListQuery';
+const QUERY='query StorefrontProductListQuery($urlSuffix: String, $sortType: SortType, $page: LinktreelandingpagePaginationInput, $uuId: String, $cid: String, $language: String) { storefrontProductList(urlSuffix: $urlSuffix, sortType: $sortType, page: $page, uuId: $uuId, cid: $cid, language: $language) { itemList { link linkName itemCard } pagination { hasMore totalCount } } }';
+const KEY='vitrine_'+SUFFIX;
+const g=document.getElementById('g'),st=document.getElementById('st'),q=document.getElementById('q');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+let items=SNAP.items,at=SNAP.at,sort='new',cat='all';
+// Categorias: o produto entra pelo nome (ex.: "Apostila ..." ou "... Concurso ...")
+const CATS={apostilas:n=>/apostila|concurso/i.test(n)};
+const catNav=document.getElementById('cat');
+function setCat(c,push){cat=CATS[c]?c:'all';for(const o of catNav.children)o.setAttribute('aria-pressed',o.dataset.c===cat);if(push)history.replaceState(null,'',cat==='all'?location.pathname.replace(/apostilas\/?$/,''):'#'+cat);}
+setCat(location.hash.slice(1)||(/\/apostilas\/?$/.test(location.pathname)?'apostilas':''));
+try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.items&&c.at>at){items=c.items;at=c.at}}catch(e){}
+function view(){
+  const t=q.value.trim().toLowerCase();
+  let l=items.map((x,i)=>({x,i})).filter(o=>(cat==='all'||CATS[cat](o.x[1]))&&(!t||o.x[1].toLowerCase().includes(t)));
+  const off=s=>parseInt(String(s).replace(/\D/g,''))||0;
+  if(sort==='low')l.sort((a,b)=>a.x[3]-b.x[3]);
+  if(sort==='high')l.sort((a,b)=>b.x[3]-a.x[3]);
+  if(sort==='off')l.sort((a,b)=>off(b.x[4])-off(a.x[4]));
+  g.innerHTML=l.length?l.map(({x,i})=>'<a class="c" href="https://s.shopee.com.br/'+encodeURIComponent(x[0])+'" target="_blank" rel="noopener"><div class="im">'+(x[2]?'<img src="https://down-br.img.susercontent.com/file/'+encodeURIComponent(x[2])+'_tn" alt="" width="320" height="320" '+(i<8?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+(x[4]?'<span class="dc">'+esc(x[4])+'</span>':'')+'</div><div class="nm">'+esc(x[1])+'</div><div class="ft"><span class="pr">'+brl(x[3])+'</span>'+(x[5]?'<span class="sd">'+esc(x[5])+' vendidos</span>':'')+'</div></a>').join(''):'<p class="empty">Nenhum produto encontrado.</p>';
+  st.textContent=(cat==='all'?items.length:l.length)+' produtos';
+  window.__rendered=window.__rendered||performance.now();
+}
+document.getElementById('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sort=b.dataset.s;for(const o of e.currentTarget.children)o.setAttribute('aria-pressed',o===b);view()});
+q.addEventListener('input',view);
+catNav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCat(b.dataset.c,true);view();scrollTo(0,0)});
+addEventListener('hashchange',()=>{setCat(location.hash.slice(1));view()});
+view();
+// Busca a lista atual da Shopee em segundo plano e atualiza a tela se mudou
+async function refresh(){
+  const all=[];let off=0;
+  for(let k=0;k<20;k++){
+    const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({operationName:'StorefrontProductListQuery',query:QUERY,variables:{urlSuffix:SUFFIX,cid:'br',language:'pt-BR',uuId:(crypto.randomUUID?crypto.randomUUID():String(Math.random())),page:{offset:String(off),limit:'100'},sortType:'LATEST_DESC'}})});
+    const d=await r.json();const L=d&&d.data&&d.data.storefrontProductList;if(!L)throw new Error('sem dados');
+    for(const x of L.itemList){const a=(x.itemCard||{}).itemCardDisplayedAsset||{},it=(x.itemCard||{}).itemData||{};if(it.isAdult)continue;
+      const code=String(x.link||'').split('/').pop();if(!code)continue;
+      all.push([code,String(x.linkName||'').trim(),(a.images&&a.images[0])||'',((a.displayPrice&&+a.displayPrice.price)||0)/100000,(a.discountTag&&a.discountTag.discountText)||'',String((a.soldCount&&a.soldCount.text)||'').replace(/\s*Vendido\(s\)/,'')]);}
+    off+=L.itemList.length;if(!L.pagination.hasMore||!L.itemList.length)break;
+  }
+  return all;
+}
+refresh().then(n=>{window.__live=performance.now();if(!n.length)return;const ch=JSON.stringify(n)!==JSON.stringify(items);items=n;at=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify({at,items}))}catch(e){}if(ch)view();}).catch(()=>{window.__live=-1});
+}
+</script>
+</body>
+</html>

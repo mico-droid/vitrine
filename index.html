@@ -98,8 +98,8 @@ let items=SNAP.items,at=SNAP.at,sort='new',cat='all';
 // Categorias: o produto entra pelo nome (ex.: "Apostila ..." ou "... Concurso ...")
 const CATS={apostilas:n=>/apostila|concurso/i.test(n)};
 const catNav=document.getElementById('cat');
-function setCat(c,push){cat=CATS[c]?c:'all';for(const o of catNav.children)o.setAttribute('aria-pressed',o.dataset.c===cat);if(push)history.replaceState(null,'',cat==='all'?location.pathname:'#'+cat);}
-setCat(location.hash.slice(1));
+function setCat(c,push){cat=CATS[c]?c:'all';for(const o of catNav.children)o.setAttribute('aria-pressed',o.dataset.c===cat);if(push)history.replaceState(null,'',cat==='all'?location.pathname.replace(/apostilas\/?$/,''):'#'+cat);}
+setCat(location.hash.slice(1)||(/\/apostilas\/?$/.test(location.pathname)?'apostilas':''));
 try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.items&&c.at>at){items=c.items;at=c.at}}catch(e){}
 function view(){
   const t=q.value.trim().toLowerCase();
