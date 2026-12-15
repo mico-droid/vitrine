@@ -1,0 +1,24 @@
+name: Atualizar vitrine
+on:
+  schedule:
+    - cron: '0 * * * *'   # a cada hora
+  workflow_dispatch: {}   # botão "Run workflow" para rodar na hora
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/atualizar.mjs
+      - name: Salvar se mudou
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "vitrine-bot"
+            git config user.email "vitrine-bot@users.noreply.github.com"
+            git commit -am "Atualiza produtos"
+            git push
+          fi
