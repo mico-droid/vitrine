@@ -16,6 +16,8 @@ h1{margin:0 0 8px;font-size:22px;line-height:1.1}
 #q{width:100%;font-size:16px;padding:10px 12px;border:0;border-radius:8px;background:#fff;color:#222}
 nav{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
 #cat{margin:0 0 10px}
+#cat button{border:0;background:#fff;color:var(--or);font-weight:600}
+#cat button[aria-pressed=true]{background:#222;color:#fff}
 nav button{flex:none;border:1px solid #fff8;background:transparent;color:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:34px}
 nav button[aria-pressed=true]{background:#fff;color:var(--or);font-weight:600}
 main{max-width:1240px;margin:0 auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -52,7 +54,7 @@ a.c:focus-visible{outline:3px solid var(--or)}
 <script>
 {
 const SUFFIX='nironjcg917';
-// Lista salva (atualizada automaticamente). Formato: [código do link, nome, imagem, preço, desconto, vendidos]
+// Lista salva (atualizada automaticamente). Formato: [código do link, nome, imagem, preço, desconto, vendidos, loja, item]
 const SNAP={at:"2026-12-15T16:32:18.787Z",items:[
 ["5fqvDi5cxt","Óleo Finalizador Óleo Extraordinário, Anti Frizz, Protetor Térmico, L'Oréal Paris Elseve 100ml","br-11134207-820m1-mvnjz2y8ei9s55",36.9,"-39%","80mil+"],
 ["60TlS9Q8KG","Comedouro e Bebedouro Automático para Gatos e Cães Premium 1L Jelplast","br-11134207-820ma-mo396acb8ttwdd",60.9,"-6%","493"],
@@ -93,6 +95,9 @@ const QUERY='query StorefrontProductListQuery($urlSuffix: String, $sortType: Sor
 const KEY='vitrine_'+SUFFIX;
 const g=document.getElementById('g'),st=document.getElementById('st'),q=document.getElementById('q');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Link de afiliado com Sub ID "Github" (aparece no relatório da Shopee); sem os IDs, usa o link curto
+const AFF='18384470654',SUB='Github';
+const link=x=>x[6]&&x[7]?'https://s.shopee.com.br/an_redir?origin_link='+encodeURIComponent('https://shopee.com.br/product/'+x[6]+'/'+x[7])+'&affiliate_id='+AFF+'&sub_id='+SUB:'https://s.shopee.com.br/'+encodeURIComponent(x[0]);
 const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 let items=SNAP.items,at=SNAP.at,sort='new',cat='all';
 // Categorias: o produto entra pelo nome (ex.: "Apostila ..." ou "... Concurso ...")
@@ -108,7 +113,7 @@ function view(){
   if(sort==='low')l.sort((a,b)=>a.x[3]-b.x[3]);
   if(sort==='high')l.sort((a,b)=>b.x[3]-a.x[3]);
   if(sort==='off')l.sort((a,b)=>off(b.x[4])-off(a.x[4]));
-  g.innerHTML=l.length?l.map(({x,i})=>'<a class="c" href="https://s.shopee.com.br/'+encodeURIComponent(x[0])+'" target="_blank" rel="noopener"><div class="im">'+(x[2]?'<img src="https://down-br.img.susercontent.com/file/'+encodeURIComponent(x[2])+'_tn" alt="" width="320" height="320" '+(i<8?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+(x[4]?'<span class="dc">'+esc(x[4])+'</span>':'')+'</div><div class="nm">'+esc(x[1])+'</div><div class="ft"><span class="pr">'+brl(x[3])+'</span>'+(x[5]?'<span class="sd">'+esc(x[5])+' vendidos</span>':'')+'</div></a>').join(''):'<p class="empty">Nenhum produto encontrado.</p>';
+  g.innerHTML=l.length?l.map(({x,i})=>'<a class="c" href="'+esc(link(x))+'" target="_blank" rel="noopener"><div class="im">'+(x[2]?'<img src="https://down-br.img.susercontent.com/file/'+encodeURIComponent(x[2])+'_tn" alt="" width="320" height="320" '+(i<8?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+(x[4]?'<span class="dc">'+esc(x[4])+'</span>':'')+'</div><div class="nm">'+esc(x[1])+'</div><div class="ft"><span class="pr">'+brl(x[3])+'</span>'+(x[5]?'<span class="sd">'+esc(x[5])+' vendidos</span>':'')+'</div></a>').join(''):'<p class="empty">Nenhum produto encontrado.</p>';
   st.textContent=(cat==='all'?items.length:l.length)+' produtos';
   window.__rendered=window.__rendered||performance.now();
 }
@@ -125,7 +130,7 @@ async function refresh(){
     const d=await r.json();const L=d&&d.data&&d.data.storefrontProductList;if(!L)throw new Error('sem dados');
     for(const x of L.itemList){const a=(x.itemCard||{}).itemCardDisplayedAsset||{},it=(x.itemCard||{}).itemData||{};if(it.isAdult)continue;
       const code=String(x.link||'').split('/').pop();if(!code)continue;
-      all.push([code,String(x.linkName||'').trim(),(a.images&&a.images[0])||'',((a.displayPrice&&+a.displayPrice.price)||0)/100000,(a.discountTag&&a.discountTag.discountText)||'',String((a.soldCount&&a.soldCount.text)||'').replace(/\s*Vendido\(s\)/,'')]);}
+      all.push([code,String(x.linkName||'').trim(),(a.images&&a.images[0])||'',((a.displayPrice&&+a.displayPrice.price)||0)/100000,(a.discountTag&&a.discountTag.discountText)||'',String((a.soldCount&&a.soldCount.text)||'').replace(/\s*Vendido\(s\)/,''),String(it.shopid||''),String(it.itemid||'')]);}
     off+=L.itemList.length;if(!L.pagination.hasMore||!L.itemList.length)break;
   }
   return all;
