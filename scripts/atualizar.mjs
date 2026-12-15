@@ -7,7 +7,7 @@ const QUERY = 'query StorefrontProductListQuery($urlSuffix: String, $sortType: S
 const items = []; let offset = 0;
 for (let k = 0; k < 20; k++) {
   const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0' },
-    body: JSON.stringify({ operationName: 'StorefrontProductListQuery', query: QUERY, variables: { urlSuffix: SUFFIX, cid: 'br', language: 'pt-BR', uuId: crypto.randomUUID(), page: { offset: String(offset), limit: '100' }, sortType: 'LATEST_DESC' } }) });
+    body: JSON.stringify({ operationName: 'StorefrontProductListQuery', query: QUERY, variables: { urlSuffix: SUFFIX, cid: 'br', language: 'pt-BR', uuId: crypto.randomUUID(), page: { offset: String(offset), limit: '100' }, sortType: 'ITEM_CREATE_LATEST' } }) });
   const d = await r.json();
   const L = d?.data?.storefrontProductList;
   if (!L) throw new Error('Resposta sem dados: ' + JSON.stringify(d).slice(0, 300));

@@ -101,7 +101,7 @@ const link=x=>x[6]&&x[7]?'https://s.shopee.com.br/an_redir?origin_link='+encodeU
 const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 let items=SNAP.items,at=SNAP.at,sort='new',cat='all';
 // Categorias: o produto entra pelo nome (ex.: "Apostila ..." ou "... Concurso ...")
-const CATS={apostilas:n=>/apostila|concurso/i.test(n)};
+const CATS={apostilas:n=>/apostila|concurs/i.test(n)};
 const catNav=document.getElementById('cat');
 function setCat(c,push){cat=CATS[c]?c:'all';for(const o of catNav.children)o.setAttribute('aria-pressed',o.dataset.c===cat);if(push)history.replaceState(null,'',cat==='all'?location.pathname.replace(/apostilas\/?$/,''):'#'+cat);}
 setCat(location.hash.slice(1)||(/\/apostilas\/?$/.test(location.pathname)?'apostilas':''));
@@ -126,7 +126,7 @@ view();
 async function refresh(){
   const all=[];let off=0;
   for(let k=0;k<20;k++){
-    const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({operationName:'StorefrontProductListQuery',query:QUERY,variables:{urlSuffix:SUFFIX,cid:'br',language:'pt-BR',uuId:(crypto.randomUUID?crypto.randomUUID():String(Math.random())),page:{offset:String(off),limit:'100'},sortType:'LATEST_DESC'}})});
+    const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({operationName:'StorefrontProductListQuery',query:QUERY,variables:{urlSuffix:SUFFIX,cid:'br',language:'pt-BR',uuId:(crypto.randomUUID?crypto.randomUUID():String(Math.random())),page:{offset:String(off),limit:'100'},sortType:'ITEM_CREATE_LATEST'}})});
     const d=await r.json();const L=d&&d.data&&d.data.storefrontProductList;if(!L)throw new Error('sem dados');
     for(const x of L.itemList){const a=(x.itemCard||{}).itemCardDisplayedAsset||{},it=(x.itemCard||{}).itemData||{};if(it.isAdult)continue;
       const code=String(x.link||'').split('/').pop();if(!code)continue;
