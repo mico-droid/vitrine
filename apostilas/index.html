@@ -32,6 +32,20 @@ a.c:focus-visible{outline:3px solid var(--or)}
 .sd{color:var(--mut);font-size:13px}
 #st{text-align:center;color:var(--mut);font-size:13px;padding:6px 10px 24px}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+/* Pacotes próprios no Hotmart (topo da aba Apostilas Concursos) */
+#hot{max-width:1240px;margin:0 auto;padding:14px 10px 4px}
+#hot[hidden]{display:none}
+#hot h2{margin:0;font-size:18px;line-height:1.2}
+#hot .sub{margin:2px 0 10px;color:var(--mut);font-size:13px}
+.hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+a.h{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:2px solid var(--or);border-radius:10px;padding:14px 10px 12px;color:inherit;text-decoration:none;box-shadow:0 1px 2px #0002}
+a.h:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.ic{width:58px;height:58px;border-radius:50%;background:light-dark(#feeeea,#3a1f19);color:var(--or);display:grid;place-items:center}
+.ic svg{width:30px;height:30px}
+.hn{font-size:14px;font-weight:600;line-height:1.25;min-height:3.75em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ht{font-size:12px;color:var(--mut)}
+.hp{color:var(--or);font-weight:700;font-size:20px;margin-top:auto}
+.hb{display:block;width:100%;background:var(--or);color:#fff;border-radius:8px;padding:9px 0;font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -49,6 +63,11 @@ a.c:focus-visible{outline:3px solid var(--or)}
 <button data-s="off" aria-pressed="false">Maior desconto</button>
 </nav>
 </header>
+<section id="hot" hidden aria-labelledby="hot-t">
+<h2 id="hot-t">Pacotes de Estudos e Apostilas de Concursos</h2>
+<p class="sub">Revisão e questões em PDF, com entrega pelo Hotmart</p>
+<div class="hg" id="hg"></div>
+</section>
 <main id="g"></main>
 <p id="st"></p>
 <script>
@@ -155,6 +174,23 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const AFF='18384470654',SUB='Github';
 const link=x=>x[6]&&x[7]?'https://s.shopee.com.br/an_redir?origin_link='+encodeURIComponent('https://shopee.com.br/product/'+x[6]+'/'+x[7])+'&affiliate_id='+AFF+'&sub_id='+SUB:'https://s.shopee.com.br/'+encodeURIComponent(x[0]);
 const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+// Pacotes próprios no Hotmart: aparecem no topo da aba Apostilas Concursos (editar aqui).
+// Formato: [ícone, nome, detalhe, preço, link do Hotmart]
+const HOT=[
+['prof','Pacote Concurso Unificado MA: Revisão + 290 Questões','Professor de Português · FCC',24.9,'https://go.hotmart.com/V109004755H'],
+['ini','Kit Concurseiro Iniciante (Passo a Passo + Revisão + Questões)','Básico para vários cargos',24.9,'https://go.hotmart.com/I109004795X'],
+['ibge','Pacote IBGE Recenseador 2026 (Revisão + Questões)','Recenseador · Cesgranrio',24.9,'https://go.hotmart.com/S109004713I'],
+['saude','Pacote Concurso Ministério da Saúde (Revisão + Questões + Leis)','Analista · Instituto Avalia',24.9,'https://go.hotmart.com/D109005002N']
+];
+const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const ICO={
+prof:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ini:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ibge:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11l2 2 4-4"/><path d="M9 17h6"/>',
+saude:'<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11 8.8 11s8.8-5.6 8.8-11z"/><path d="M3.5 12h4l2-3 3 6 2-3h5.5"/>'
+};
+const hot=document.getElementById('hot');
+document.getElementById('hg').innerHTML=HOT.map(h=>'<a class="h" href="'+esc(h[4])+'" target="_blank" rel="noopener"><span class="ic">'+SV+(ICO[h[0]]||ICO.prof)+'</svg></span><span class="hn">'+esc(h[1])+'</span><span class="ht">'+esc(h[2])+'</span><span class="hp">'+brl(h[3])+'</span><span class="hb">Comprar no Hotmart</span></a>').join('');
 let items=SNAP.items,at=SNAP.at,sort='new',cat='all';
 // Categorias: o produto entra pelo nome (ex.: "Apostila ..." ou "... Concurso ...")
 const CATS={apostilas:n=>/apostila|concurs/i.test(n)};
@@ -164,6 +200,7 @@ setCat(location.hash.slice(1)||(/\/apostilas\/?$/.test(location.pathname)?'apost
 try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.items&&c.at>at){items=c.items;at=c.at}}catch(e){}
 function view(){
   const t=q.value.trim().toLowerCase();
+  hot.hidden=cat!=='apostilas'||!!t;
   let l=items.map((x,i)=>({x,i})).filter(o=>(cat==='all'||CATS[cat](o.x[1]))&&(!t||o.x[1].toLowerCase().includes(t)));
   const off=s=>parseInt(String(s).replace(/\D/g,''))||0;
   if(sort==='low')l.sort((a,b)=>a.x[3]-b.x[3]);
