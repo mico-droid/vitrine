@@ -16,7 +16,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 gtag('set','ads_data_redaction',true);
 (function(){var CTX={site:'vitrine',game_id:'vitrine',page_group:'venda',item_id:'AP004'};
 var off=!/(^|\.)github\.io$/.test(location.hostname);try{off=off||localStorage.getItem('ez:noanalytics')==='1'}catch(e){}
-window.TRK=off?function(){}:function(ev,x){try{dataLayer.push(Object.assign({event:ev},CTX,x||{}))}catch(e){}};
+window.TRK=off?function(){}:function(ev,x){try{var d=Object.assign({},CTX,x||{});dataLayer.push(Object.assign({event:ev},d));gtag('event',ev,d)}catch(e){}};
 if(off)return;dataLayer.push(Object.assign({'gtm.start':Date.now(),event:'gtm.js'},CTX));
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-54JJ46D9';document.head.appendChild(s);})();
 </script>

@@ -12,10 +12,11 @@ gtag('set','ads_data_redaction',true);
 var P=location.pathname,pg=/\/hotmart\/?$/.test(P)?'hotmart':/\/apostilas\/?$/.test(P)?'apostilas':'principal';
 var CTX={site:'vitrine',game_id:'vitrine',page_group:pg};
 var off=false;try{off=localStorage.getItem('ez:noanalytics')==='1'}catch(e){}
-window.TRK=off?function(){}:function(ev,p){try{dataLayer.push(Object.assign({event:ev},CTX,p||{}))}catch(e){}};
+window.TRK=off?function(){}:function(ev,p){try{var d=Object.assign({},CTX,p||{});dataLayer.push(Object.assign({event:ev},d));gtag('event',ev,d)}catch(e){}};
 if(off)return;
 dataLayer.push(Object.assign({'gtm.start':Date.now(),event:'gtm.js'},CTX));
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-54JJ46D9';document.head.appendChild(s);
+// Eventos vão ao GA4 direto (gtag) e ao dataLayer (GTM). Se um dia criar acionador no GTM para estes eventos, tirar o gtag para não contar duas vezes.
 // Cliques nos produtos (Shopee e Hotmart) e nas abas: só nome, preço e onde estava; nada sobre quem clicou
 function num(t){var n=parseFloat(String(t).replace(/[^\d,]/g,'').replace(',','.'));return isNaN(n)?undefined:n}
 function clk(e){
