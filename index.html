@@ -219,9 +219,10 @@ const QUERY='query StorefrontProductListQuery($urlSuffix: String, $sortType: Sor
 const KEY='vitrine_'+SUFFIX;
 const g=document.getElementById('g'),st=document.getElementById('st'),q=document.getElementById('q');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Link de afiliado com Sub ID "Github" (aparece no relatório da Shopee); sem os IDs, usa o link curto
-const AFF='18384470654',SUB='Github';
-const link=x=>x[6]&&x[7]?'https://s.shopee.com.br/an_redir?origin_link='+encodeURIComponent('https://shopee.com.br/product/'+x[6]+'/'+x[7])+'&affiliate_id='+AFF+'&sub_id='+SUB:'https://s.shopee.com.br/'+encodeURIComponent(x[0]);
+// Link de afiliado com sub_id "github-ID_DO_PRODUTO" (aparece no relatório da Shopee); sem os IDs da loja/produto, usa o link curto
+const AFFILIATE_ID='18384470654';
+const subId=x=>'github-'+(String(x[7]||'').replace(/[^A-Za-z0-9]/g,'')||'vitrine');
+const link=x=>x[6]&&x[7]?'https://s.shopee.com.br/an_redir?origin_link='+encodeURIComponent('https://shopee.com.br/product/'+x[6]+'/'+x[7])+'&affiliate_id='+AFFILIATE_ID+'&sub_id='+subId(x):'https://s.shopee.com.br/'+encodeURIComponent(x[0]);
 const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 // Pacotes próprios no Hotmart: aparecem no topo da aba Apostilas Concursos (editar aqui).
 // Formato: [ícone, nome, detalhe, preço, página de venda (com o botão do Hotmart)]
@@ -255,7 +256,7 @@ function view(){
   if(sort==='low')l.sort((a,b)=>a.x[3]-b.x[3]);
   if(sort==='high')l.sort((a,b)=>b.x[3]-a.x[3]);
   if(sort==='off')l.sort((a,b)=>off(b.x[4])-off(a.x[4]));
-  g.innerHTML=l.length?l.map(({x,i})=>'<a class="c" href="'+esc(link(x))+'" target="_blank" rel="noopener"><div class="im">'+(x[2]?'<img src="https://down-br.img.susercontent.com/file/'+encodeURIComponent(x[2])+'_tn" alt="" width="320" height="320" '+(i<8?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+(x[4]?'<span class="dc">'+esc(x[4])+'</span>':'')+'</div><div class="nm">'+esc(x[1])+'</div><div class="ft"><span class="pr">'+brl(x[3])+'</span>'+(x[5]?'<span class="sd">'+esc(x[5])+' vendidos</span>':'')+'</div></a>').join(''):'<p class="empty">Nenhum produto encontrado.</p>';
+  g.innerHTML=l.length?l.map(({x,i})=>'<a class="c" href="'+esc(link(x))+'" target="_blank" rel="noopener sponsored"><div class="im">'+(x[2]?'<img src="https://down-br.img.susercontent.com/file/'+encodeURIComponent(x[2])+'_tn" alt="" width="320" height="320" '+(i<8?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+(x[4]?'<span class="dc">'+esc(x[4])+'</span>':'')+'</div><div class="nm">'+esc(x[1])+'</div><div class="ft"><span class="pr">'+brl(x[3])+'</span>'+(x[5]?'<span class="sd">'+esc(x[5])+' vendidos</span>':'')+'</div></a>').join(''):'<p class="empty">Nenhum produto encontrado.</p>';
   st.textContent=(cat==='all'?items.length:l.length)+' produtos';
   window.__rendered=window.__rendered||performance.now();
 }
