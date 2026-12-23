@@ -17,7 +17,8 @@ for (let k = 0; k < 20; k++) {
     const code = String(x.link || '').split('/').pop(); if (!code) continue;
     items.push([code, String(x.linkName || '').trim(), a.images?.[0] || '', (+(a.displayPrice?.price) || 0) / 100000,
       a.discountTag?.discountText || '', String(a.soldCount?.text || '').replace(/\s*Vendido\(s\)/, ''),
-      String(it.shopid || ''), String(it.itemid || '')]);
+      String(it.shopid || ''), String(it.itemid || ''),
+      +(it.itemRating?.ratingStar) || 0, +(it.itemRating?.ratingCount?.[0]) || 0]);
   }
   offset += L.itemList.length;
   if (!L.pagination.hasMore || !L.itemList.length) break;
