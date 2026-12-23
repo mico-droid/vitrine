@@ -222,7 +222,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // Link de afiliado com sub_id "github-ID_DO_PRODUTO" (aparece no relatório da Shopee); sem os IDs da loja/produto, usa o link curto
 const AFFILIATE_ID='18384470654';
 // Origem do clique: só ?origem= é lido e só vale se casar exatamente com o padrão (ex.: ig-provas, fb-pe); senão usa 'github'. Nunca vai para o HTML nem é guardada.
-const ORIGEM=(()=>{try{const o=new URLSearchParams(location.search).get('origem');return typeof o==='string'&&/^[a-z]{2}-[a-z0-9]{2,7}$/.test(o)?o:'github'}catch(e){return 'github'}})();
+const ORIGEM=(()=>{try{const o=new URLSearchParams(location.search).get('origem');return typeof o==='string'&&/^[a-z]{2}(-[a-z0-9]{2,10}){1,2}$/.test(o)?o:'github'}catch(e){return 'github'}})();
 const subId=x=>ORIGEM+'-'+(String(x[7]||'').replace(/[^A-Za-z0-9]/g,'')||'vitrine');
 const link=x=>x[6]&&x[7]?'https://s.shopee.com.br/an_redir?origin_link='+encodeURIComponent('https://shopee.com.br/product/'+x[6]+'/'+x[7])+'&affiliate_id='+AFFILIATE_ID+'&sub_id='+encodeURIComponent(subId(x)):'https://s.shopee.com.br/'+encodeURIComponent(x[0]);
 const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
