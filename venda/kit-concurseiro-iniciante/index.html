@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pacote de Estudos Kit Concurseiro Iniciante | Pacote de Estudos para Concursos</title>
-<meta name="claude:search" content="Página de venda do Kit Concurseiro Iniciante, um pacote de estudos em PDF para concursos públicos vendido pela Hotmart. Mostra o que vem em cada arquivo, para quem é, o preço e um botão de compra. Fundo azul-marinho, destaques em amarelo e botão verde.">
+<meta name="claude:search" content="Página de venda do Kit Concurseiro Iniciante, um pacote de estudos em PDF para concursos públicos vendido pela Hotmart. Mostra prints de páginas reais do material, o que vem em cada arquivo, para quem é, o preço e um botão de compra. Fundo azul-marinho, destaques em amarelo e botão verde.">
 <meta name="description" content="Um passo a passo de como funciona um concurso e como organizar os estudos, mais a revisão e o resumo das matérias que aparecem em muitos editais de concursos. Tudo em PDF digital.">
 <meta property="og:title" content="Pacote de Estudos para quem está começando nos Concursos: Kit Concurseiro Iniciante">
 <meta property="og:description" content="Um passo a passo de como funciona um concurso e como organizar os estudos, mais a revisão e o resumo das matérias que aparecem em muitos editais de concursos. Tudo em PDF digital.">
@@ -121,7 +121,19 @@ footer p{max-width:820px;margin:8px 0 0}
 .bar b{display:block;color:var(--navy);font-size:15px;line-height:1.2}
 .bar span{font-size:13px;color:var(--muted)}
 .bar .buy{padding:12px 20px;font-size:16px;min-height:46px;box-shadow:none}
-@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr);gap:20px}.vis{min-height:300px;order:-1}.stk{transform:scale(.82)}.cards,.steps{grid-template-columns:minmax(0,1fr)}.files{grid-template-columns:minmax(0,1fr)}.offer{grid-template-columns:minmax(0,1fr);padding:24px}.stats .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.peek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.peek li{margin:0}
+.peek button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in;overflow:hidden;box-shadow:0 8px 22px rgba(16,38,74,.10);transition:transform .15s,box-shadow .15s}
+.peek button:hover,.peek button:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,38,74,.18)}
+.peek button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.peek img{display:block;width:100%;height:auto;aspect-ratio:860/1218;object-fit:cover;object-position:top;background:var(--soft)}
+.peek .cap{display:block;font-size:14px;line-height:1.4;color:var(--muted);margin-top:10px}
+.lb{border:0;padding:0;background:transparent;max-width:min(920px,96vw);max-height:96vh;width:auto}
+.lb::backdrop{background:rgba(10,20,40,.82)}
+.lb img{display:block;max-width:100%;max-height:86vh;width:auto;height:auto;border-radius:8px;margin:auto}
+.lb p{color:#fff;text-align:center;margin:10px 0 0;font-size:15px}
+.lb .x{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:24px;font-weight:800;cursor:pointer}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr);gap:20px}.vis{min-height:300px;order:-1}.stk{transform:scale(.82)}.cards,.steps{grid-template-columns:minmax(0,1fr)}.files{grid-template-columns:minmax(0,1fr)}.offer{grid-template-columns:minmax(0,1fr);padding:24px}.peek{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 2px 12px;margin:0 -16px;padding-left:16px;padding-right:16px}.peek li{flex:0 0 72%;scroll-snap-align:start}.stats .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.brand{font-size:12px;letter-spacing:.2px}.bar .w>div{display:none}.hero{padding:28px 0 44px}.hero .sub{font-size:16px}.top a{display:none}section{padding:46px 0}.buy{width:100%}.vis{min-height:250px}.stk{transform:scale(.7)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.buy,.bar{transition:none}}
 </style>
@@ -153,7 +165,14 @@ footer p{max-width:820px;margin:8px 0 0}
  <div class="honest"><b>Antes de comprar:</b> É um material introdutório e de base. Não é direcionado a um edital específico, não tem videoaulas e não substitui o estudo pelo edital do concurso que você escolher.</div>
 </div></section>
 
-<section class="alt" id="conteudo"><div class="w">
+<section class="alt" id="amostra"><div class="w">
+ <h2>Veja por dentro do pacote de estudos</h2>
+ <p class="lead">Prints de páginas reais dos PDFs que você recebe, começando pelo sumário. Toque numa página para ver maior.</p>
+ <ul class="peek"><li><button type="button" data-lb="img/amostra-1.webp" data-cap="Sumário: o que tem em cada arquivo (índice, pág. 2)" aria-label="Ver maior: Sumário: o que tem em cada arquivo (índice, pág. 2)"><img src="img/amostra-1.webp" width="860" height="1218" loading="lazy" decoding="async" alt="Print do pacote: Sumário: o que tem em cada arquivo (índice, pág. 2)"></button><span class="cap">Sumário: o que tem em cada arquivo (índice, pág. 2)</span></li><li><button type="button" data-lb="img/amostra-2.webp" data-cap="Capa do módulo de Matemática e Lógica para iniciantes" aria-label="Ver maior: Capa do módulo de Matemática e Lógica para iniciantes"><img src="img/amostra-2.webp" width="860" height="1138" loading="lazy" decoding="async" alt="Print do pacote: Capa do módulo de Matemática e Lógica para iniciantes"></button><span class="cap">Capa do módulo de Matemática e Lógica para iniciantes</span></li><li><button type="button" data-lb="img/amostra-3.webp" data-cap="Página do módulo de Crase, com esquema e exemplos" aria-label="Ver maior: Página do módulo de Crase, com esquema e exemplos"><img src="img/amostra-3.webp" width="860" height="1218" loading="lazy" decoding="async" alt="Print do pacote: Página do módulo de Crase, com esquema e exemplos"></button><span class="cap">Página do módulo de Crase, com esquema e exemplos</span></li><li><button type="button" data-lb="img/amostra-4.webp" data-cap="Questões no estilo das bancas, com gabarito comentado" aria-label="Ver maior: Questões no estilo das bancas, com gabarito comentado"><img src="img/amostra-4.webp" width="860" height="1218" loading="lazy" decoding="async" alt="Print do pacote: Questões no estilo das bancas, com gabarito comentado"></button><span class="cap">Questões no estilo das bancas, com gabarito comentado</span></li></ul>
+ <p class="note">As imagens foram reduzidas para a página abrir rápido no celular. No PDF o texto fica nítido.</p>
+</div></section>
+
+<section id="conteudo"><div class="w">
  <h2>Tudo o que vem no pacote de estudos</h2>
  <p class="lead">São 20 arquivos em PDF digital, com revisão e resumo de cada matéria do concurso. A lista abaixo é a mesma do índice que vem dentro do pacote.</p>
  <div class="digital lt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM7 13v5h1.4v-1.6h.8c1.1 0 1.9-.7 1.9-1.7S10.3 13 9.2 13H7Zm1.4 1.1h.7c.4 0 .7.2.7.6s-.3.6-.7.6h-.7v-1.2Zm3.6-1.1v5h1.8c1.5 0 2.4-1 2.4-2.5S14.3 13 12.8 13H12Zm1.4 1.2h.4c.7 0 1 .5 1 1.3s-.3 1.3-1 1.3h-.4v-2.6ZM17 13v5h1.4v-1.9h1.8V15h-1.8v-.8h2V13H17Z"/></svg><p><b>Formato: PDF digital.</b> Não é material impresso e não é enviado pelos Correios.</p></div>
@@ -161,13 +180,13 @@ footer p{max-width:820px;margin:8px 0 0}
  <p class="note">Os brindes 17 a 19 são textos legais oficiais na íntegra, não módulos explicativos. As leis longas citadas ficam com indicação para leitura no Planalto.</p>
 </div></section>
 
-<section><div class="w">
+<section class="alt"><div class="w">
  <h2>Como organizar seus estudos com o pacote</h2>
  <p class="lead">O índice traz uma ordem de estudos sugerida para o concurso. Em resumo:</p>
  <div class="steps"><div class="sp"><i>1</i><p>Comece pelo arquivo 01 para entender o concurso e montar o plano.</p></div><div class="sp"><i>2</i><p>Os arquivos 02 a 08 formam a base; os 09 a 16 aprofundam o que mais cai.</p></div><div class="sp"><i>3</i><p>Em cada módulo: questões, gabarito comentado, lei anexa e resumo de véspera.</p></div></div>
 </div></section>
 
-<section class="alt"><div class="w">
+<section><div class="w">
  <div class="offer">
   <div><span class="ok">Pacote de Estudos para Concursos</span><h2>Kit Concurseiro Iniciante (Passo a Passo + Revisão + Questões)</h2>
    <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 13.6 4.3 10.3l-1.4 1.4 4.7 4.7 9.5-9.5-1.4-1.4z"/></svg><span>20 arquivos em PDF · 16 módulos de revisão · 328 questões comentadas</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 13.6 4.3 10.3l-1.4 1.4 4.7 4.7 9.5-9.5-1.4-1.4z"/></svg><span>Material digital em PDF: não é impresso nem entregue em casa</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 13.6 4.3 10.3l-1.4 1.4 4.7 4.7 9.5-9.5-1.4-1.4z"/></svg><span>Índice com ordem de estudos</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 13.6 4.3 10.3l-1.4 1.4 4.7 4.7 9.5-9.5-1.4-1.4z"/></svg><span>Acesso liberado no e-mail depois do pagamento aprovado</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 13.6 4.3 10.3l-1.4 1.4 4.7 4.7 9.5-9.5-1.4-1.4z"/></svg><span>7 dias para pedir reembolso pela Hotmart</span></li></ul>
@@ -176,7 +195,7 @@ footer p{max-width:820px;margin:8px 0 0}
  </div>
 </div></section>
 
-<section><div class="w faq">
+<section class="alt"><div class="w faq">
  <h2>Perguntas frequentes</h2>
  <details><summary>Recebo algo impresso em casa?</summary><p>Não. É um pacote de estudos digital, em arquivos PDF. Não é apostila impressa e não há envio pelos Correios.</p></details>
  <details><summary>Como recebo os arquivos?</summary><p>O pagamento é feito na Hotmart. Depois que ele é aprovado, a Hotmart libera o acesso aos PDFs no e-mail usado na compra.</p></details>
@@ -197,6 +216,8 @@ footer p{max-width:820px;margin:8px 0 0}
 
 <div class="bar" id="bar" aria-hidden="true"><div class="w"><div><b>Pacote de Estudos Kit Iniciante</b><span>R$ 34,90 · PDF digital</span></div><a class="buy" data-buy="barra" href="https://pay.hotmart.com/I109004795X" rel="noopener">Quero o pacote de estudos <span aria-hidden="true">→</span></a></div></div>
 
+<dialog class="lb" id="lb" aria-label="Página do pacote"><button type="button" class="x" aria-label="Fechar">×</button><img alt=""><p></p></dialog>
+
 <script>
 {
  // Leva para o checkout os parâmetros de origem (src, sck, utm) que chegarem na página.
@@ -209,6 +230,9 @@ footer p{max-width:820px;margin:8px 0 0}
  const vis=new Set();
  const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));const on=vis.size===0&&window.scrollY>200;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true')});
  io.observe(hero);io.observe(off);
+ const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p');
+ document.querySelectorAll('[data-lb]').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.lb;lbi.alt=b.dataset.cap;lbp.textContent=b.dataset.cap;if(lb.showModal)lb.showModal();else window.open(b.dataset.lb,'_blank')}));
+ lb.addEventListener('click',e=>{if(e.target!==lbi)lb.close()});
  addEventListener('scroll',()=>{if(window.scrollY<=200){bar.classList.remove('on')}else if(vis.size===0)bar.classList.add('on')},{passive:true});
 }
 </script>
