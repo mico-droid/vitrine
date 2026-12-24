@@ -1,0 +1,16 @@
+{
+  "name": "Só bem avaliados",
+  "short_name": "Vitrine",
+  "description": "Produtos bem avaliados da Shopee, escolhidos a dedo.",
+  "lang": "pt-BR",
+  "start_url": "/vitrine/?origem=pwa",
+  "scope": "/vitrine/",
+  "id": "/vitrine/",
+  "display": "standalone",
+  "background_color": "#1B3A6B",
+  "theme_color": "#1B3A6B",
+  "icons": [
+    {"src": "/vitrine/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/vitrine/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
