@@ -3,7 +3,7 @@
   "short_name": "Vitrine",
   "description": "Produtos bem avaliados da Shopee, escolhidos a dedo.",
   "lang": "pt-BR",
-  "start_url": "/vitrine/?origem=pwa",
+  "start_url": "/vitrine/",
   "scope": "/vitrine/",
   "id": "/vitrine/",
   "display": "standalone",
